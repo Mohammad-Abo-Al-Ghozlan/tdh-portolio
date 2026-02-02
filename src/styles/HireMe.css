@@ -1,0 +1,158 @@
+/* Hire Me Section Styles */
+.hire-me {
+  background: linear-gradient(180deg, var(--neutral-50) 0%, rgba(16, 185, 129, 0.03) 100%);
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition-base);
+}
+
+html.dark-mode .hire-me {
+  background: linear-gradient(180deg, var(--neutral-50) 0%, rgba(52, 211, 153, 0.05) 100%);
+}
+
+.hire-me::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -150px;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 14s ease-in-out infinite;
+  z-index: 0;
+}
+
+.hire-me::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 16s ease-in-out infinite reverse;
+  z-index: 0;
+}
+
+.hire-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: var(--spacing-3xl);
+}
+
+.reason-card {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--primary);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  animation: slideInUp 600ms ease-out backwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.reason-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.reason-card:hover::before {
+  opacity: 1;
+}
+
+.reason-card:nth-child(1) { animation-delay: 100ms; }
+.reason-card:nth-child(2) { animation-delay: 200ms; }
+.reason-card:nth-child(3) { animation-delay: 300ms; }
+
+.reason-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.15);
+  border-left-color: var(--accent);
+}
+
+.reason-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--primary);
+  letter-spacing: -0.2px;
+  transition: color var(--transition-base);
+}
+
+.reason-card:hover .reason-title {
+  color: var(--accent);
+}
+
+.reason-description {
+  font-size: 0.9375rem;
+  color: var(--neutral-600);
+  line-height: 1.8;
+  margin: 0;
+  font-weight: 500;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-25px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hire-me {
+    padding: var(--spacing-2xl) var(--spacing-md);
+  }
+
+  .reasons-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .reason-card {
+    padding: 1.5rem;
+  }
+
+  .reason-title {
+    font-size: 1rem;
+  }
+
+  .reason-description {
+    font-size: 0.875rem;
+  }
+}

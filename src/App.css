@@ -1,0 +1,12 @@
+/* App CSS - Import all section styles */
+@import './styles/globals.css';
+@import './styles/Header.css';
+@import './styles/Footer.css';
+@import './styles/Hero.css';
+@import './styles/About.css';
+@import './styles/Technologies.css';
+@import './styles/Skills.css';
+@import './styles/Projects.css';
+@import './styles/ProjectCard.css';
+@import './styles/HireMe.css';
+@import './styles/Contact.css';
